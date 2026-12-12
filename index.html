@@ -11,6 +11,10 @@
 </head>
 <body>
 
+  <!-- SCROLL PROGRESS & DESIGNER CURSOR RETICLE -->
+  <div class="scroll-progress-wrap" aria-hidden="true"><div id="scroll-progress"></div></div>
+  <div id="designer-cursor" aria-hidden="true"><span id="designer-cursor-label"></span></div>
+
   <!-- FULLSCREEN KINETIC SPARK & CONFETTI FX CANVAS -->
   <canvas id="max-fx-canvas" aria-hidden="true"></canvas>
 
@@ -228,6 +232,24 @@
                 <ellipse id="floor-shadow" cx="240" cy="312" rx="125" ry="14" fill="rgba(0,0,0,0.45)"/>
                 <rect x="44" y="310" width="392" height="10" rx="5" fill="#233354" stroke="#f29e4c" stroke-width="2"/>
 
+                <!-- Floor Impact Dust Puffs (pop out on lockout!) -->
+                <g id="dust-l" class="dust-puff" style="--dust-dx: -34px;">
+                  <circle cx="172" cy="304" r="9" fill="#f6f4ef" opacity="0.85"/>
+                  <circle cx="158" cy="308" r="6" fill="#d8e6ec" opacity="0.85"/>
+                </g>
+                <g id="dust-r" class="dust-puff" style="--dust-dx: 34px;">
+                  <circle cx="308" cy="304" r="9" fill="#f6f4ef" opacity="0.85"/>
+                  <circle cx="322" cy="308" r="6" fill="#d8e6ec" opacity="0.85"/>
+                </g>
+
+                <!-- Flying Spinach Can (launches on Spinach Boost!) -->
+                <g id="spinach-can">
+                  <rect x="58" y="232" width="32" height="40" rx="5" fill="#2ea44f" stroke="#0e1525" stroke-width="2.5"/>
+                  <rect x="58" y="242" width="32" height="18" fill="#ffffff" stroke="#0e1525" stroke-width="1.5"/>
+                  <path d="M68,255 Q74,244 80,255 Q74,258 68,255 Z" fill="#2ea44f"/>
+                  <ellipse cx="74" cy="232" rx="16" ry="4" fill="#cbd5e1" stroke="#0e1525" stroke-width="2"/>
+                </g>
+
                 <!-- Power Aura Burst (visible on lockout / spinach) -->
                 <g id="power-aura" opacity="0">
                   <polygon points="240,26 258,88 318,52 292,114 358,118 308,160 364,204 294,212 316,274 256,238 240,298 224,238 164,274 186,212 116,204 172,160 122,118 188,114 162,52 222,88" fill="rgba(242,158,76,0.22)" stroke="#f29e4c" stroke-width="2"/>
@@ -280,6 +302,8 @@
                     <path d="M168,150 Q138,118 150,74 Q164,58 176,78 Q186,118 174,152 Z" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
                     <!-- Popeye Anchor Tattoo on Left Forearm -->
                     <path d="M161,102 L161,116 M156,106 L166,106 M155,113 Q161,120 167,113" fill="none" stroke="#18243c" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Left Forearm Vein -->
+                    <path class="popeye-vein" d="M150,90 L155,96 L151,102" fill="none" stroke="#e04f33" stroke-width="2.4" stroke-linecap="round"/>
                     <!-- Left Mega Fist -->
                     <circle cx="158" cy="72" r="14" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
 
@@ -288,6 +312,8 @@
                     <path d="M312,150 Q342,118 330,74 Q316,58 304,78 Q294,118 306,152 Z" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
                     <!-- Lightning Tattoo on Right Forearm -->
                     <polygon points="319,98 313,110 319,110 315,120 325,107 319,107" fill="#f29e4c" stroke="#0e1525" stroke-width="1"/>
+                    <!-- Right Forearm Vein -->
+                    <path class="popeye-vein" d="M329,90 L324,96 L328,102" fill="none" stroke="#e04f33" stroke-width="2.4" stroke-linecap="round"/>
                     <!-- Right Mega Fist -->
                     <circle cx="322" cy="72" r="14" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
                   </g>
@@ -319,9 +345,10 @@
                       <path d="M258,120 L246,124 L258,128" fill="none" stroke="#0e1525" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
 
-                    <!-- Eyebrows -->
+                    <!-- Eyebrows & Forehead Strain Vein -->
                     <path id="brow-l" d="M221,114 Q229,111 236,115" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
                     <path id="brow-r" d="M244,115 Q251,111 259,114" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
+                    <path class="popeye-vein" d="M254,108 L259,112 M259,107 L255,113" fill="none" stroke="#e04f33" stroke-width="2.2" stroke-linecap="round"/>
 
                     <!-- Mouth (Smile vs Gritted Teeth vs Big Cheer) -->
                     <path id="mouth-smile" d="M229,139 Q240,147 251,139" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
@@ -396,23 +423,23 @@
             <div>
               <span class="eyebrow" style="margin-bottom: 10px;">Tap a plate to add (+pair)</span>
               <div class="plate-rack-grid">
-                <button type="button" data-add-plate="5" class="plate-btn plate-btn--5">
+                <button type="button" data-add-plate="5" data-cursor="LOAD" class="plate-btn plate-btn--5">
                   <span class="plate-btn__kg">+5</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="10" class="plate-btn plate-btn--10">
+                <button type="button" data-add-plate="10" data-cursor="LOAD" class="plate-btn plate-btn--10">
                   <span class="plate-btn__kg">+10</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="15" class="plate-btn plate-btn--15">
+                <button type="button" data-add-plate="15" data-cursor="LOAD" class="plate-btn plate-btn--15">
                   <span class="plate-btn__kg">+15</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="20" class="plate-btn plate-btn--20">
+                <button type="button" data-add-plate="20" data-cursor="LOAD" class="plate-btn plate-btn--20">
                   <span class="plate-btn__kg">+20</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="25" class="plate-btn plate-btn--25">
+                <button type="button" data-add-plate="25" data-cursor="LOAD" class="plate-btn plate-btn--25">
                   <span class="plate-btn__kg">+25</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
@@ -422,10 +449,10 @@
             <div>
               <span class="eyebrow" style="margin-bottom: 10px;">Step 2 · Trigger the struggle &amp; muscle pop!</span>
               <div class="pump-action-row">
-                <button id="lift-it-btn" type="button" class="btn btn--gold" style="width:100%;">Lift &amp; Pump! ⚡</button>
-                <button id="spinach-btn" type="button" class="btn btn--spinach" style="width:100%;">Spinach Boost! 🥬</button>
+                <button id="lift-it-btn" type="button" data-cursor="PUMP!" class="btn btn--gold" style="width:100%;">Lift &amp; Pump! ⚡</button>
+                <button id="spinach-btn" type="button" data-cursor="SPINACH" class="btn btn--spinach" style="width:100%;">Spinach Boost! 🥬</button>
               </div>
-              <button id="flex-btn" type="button" class="btn btn--green" style="width:100%; margin-top:10px;">Flex Forearms! 💪</button>
+              <button id="flex-btn" type="button" data-cursor="FLEX!" class="btn btn--green" style="width:100%; margin-top:10px;">Flex Forearms! 💪</button>
             </div>
 
             <div class="pump-utility-row">

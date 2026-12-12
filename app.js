@@ -182,7 +182,77 @@
   }
 
   // -----------------------------
-  // 1. Mobile Nav & Active Section Underline
+  // 1. Scroll Progress, Custom Designer Cursor & Hero Parallax
+  // -----------------------------
+  var scrollBar = $('scroll-progress');
+  if (scrollBar) {
+    window.addEventListener(
+      'scroll',
+      function () {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        scrollBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      },
+      { passive: true }
+    );
+  }
+
+  var designerCursor = $('designer-cursor');
+  var cursorLabel = $('designer-cursor-label');
+  if (designerCursor && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    var cx = -100;
+    var cy = -100;
+    var tx = -100;
+    var ty = -100;
+    window.addEventListener(
+      'pointermove',
+      function (e) {
+        tx = e.clientX;
+        ty = e.clientY;
+        var hit = e.target.closest('button, a, .dish-card, .gallery-card, .bento-card');
+        if (hit) {
+          designerCursor.classList.add('is-active');
+          var lbl = hit.getAttribute('data-cursor') || (hit.classList.contains('dish-card') || hit.classList.contains('gallery-card') ? 'VIEW' : '');
+          if (cursorLabel) cursorLabel.textContent = lbl;
+        } else {
+          designerCursor.classList.remove('is-active');
+          if (cursorLabel) cursorLabel.textContent = '';
+        }
+      },
+      { passive: true }
+    );
+    function tickCursor() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      designerCursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px, ' + cy.toFixed(1) + 'px, 0) translate(-50%, -50%)';
+      window.requestAnimationFrame(tickCursor);
+    }
+    window.requestAnimationFrame(tickCursor);
+  }
+
+  var heroSection = $('home');
+  var heroFloatCard = document.querySelector('.hero__float-card');
+  var heroSeal = document.querySelector('.hero__seal');
+  if (heroSection && !prefersReducedMotion) {
+    heroSection.addEventListener(
+      'pointermove',
+      function (e) {
+        var r = heroSection.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        if (heroFloatCard) {
+          heroFloatCard.style.transform = 'rotate(' + (6 - nx * 4).toFixed(1) + 'deg) translate(' + (nx * 14).toFixed(1) + 'px, ' + (ny * 12).toFixed(1) + 'px)';
+        }
+        if (heroSeal) {
+          heroSeal.style.transform = 'rotate(' + (-12 + nx * 8).toFixed(1) + 'deg) translate(' + (-nx * 10).toFixed(1) + 'px, ' + (-ny * 10).toFixed(1) + 'px)';
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Mobile Nav & Active Section Underline
   // -----------------------------
   var menuToggle = $('menu-toggle');
   var mobileDrawer = $('mobile-drawer');
@@ -224,8 +294,11 @@
   }
 
   // -----------------------------
-  // 2. Scroll Reveal (.reveal -> .visible)
+  // 2. Scroll Reveal (.reveal -> .visible) + Staggered Grid Timing
   // -----------------------------
+  document.querySelectorAll('.dish-card, .bento-card').forEach(function (el, idx) {
+    el.style.transitionDelay = (idx % 4) * 55 + 'ms';
+  });
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
     var revObserver = new IntersectionObserver(
@@ -308,7 +381,7 @@
     return 20 + sumPlates;
   }
 
-  function renderPlatesAndBend(totalKg, strugglingPhase, lockedPhase) {
+  function renderPlatesAndBend(totalKg, strugglingPhase, lockedPhase, animateNewest) {
     if (!platesLeftEl || !platesRightEl || !barbellShaft) return;
     platesLeftEl.innerHTML = '';
     platesRightEl.innerHTML = '';
@@ -327,7 +400,13 @@
     // Position barbell height (drops slightly under strain, lifts high overhead on lockout!)
     if (barbellGroup) {
       var barY = lockedPhase ? -52 : strugglingPhase ? 26 : Math.min(18, extraKg * 0.07);
+      barbellGroup.style.setProperty('--bar-y', barY + 'px');
       barbellGroup.style.transform = 'translateY(' + barY + 'px)';
+      if (animateNewest && !prefersReducedMotion) {
+        barbellGroup.classList.remove('bar-recoil');
+        void barbellGroup.offsetWidth;
+        barbellGroup.classList.add('bar-recoil');
+      }
     }
 
     var xLeft = 104;
@@ -336,6 +415,7 @@
       var m = plateMeta[kg] || plateMeta[10];
       var dropY = bend * (0.28 + i * 0.09);
       var cy = midY + dropY;
+      var isNewest = animateNewest && i === platePairs.length - 1;
 
       var rectL = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       rectL.setAttribute('x', xLeft - m.w);
@@ -346,6 +426,7 @@
       rectL.setAttribute('fill', m.fill);
       rectL.setAttribute('stroke', m.stroke);
       rectL.setAttribute('stroke-width', '2.5');
+      if (isNewest) rectL.setAttribute('class', 'plate-drop-anim');
       platesLeftEl.appendChild(rectL);
 
       var rectR = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -357,6 +438,7 @@
       rectR.setAttribute('fill', m.fill);
       rectR.setAttribute('stroke', m.stroke);
       rectR.setAttribute('stroke-width', '2.5');
+      if (isNewest) rectR.setAttribute('class', 'plate-drop-anim');
       platesRightEl.appendChild(rectR);
 
       xLeft -= m.w + 2;
@@ -367,7 +449,7 @@
     if (collarR) collarR.setAttribute('y', midY + bend * 0.2 - 10);
   }
 
-  function updateCartoonState() {
+  function updateCartoonState(animateNewest) {
     var totalKg = getTotalKg();
     var totalLb = Math.round(totalKg * 2.20462);
     var extraRatio = Math.min(1, (totalKg - 20) / 220);
@@ -420,17 +502,19 @@
       headSkin.setAttribute('fill', strained ? 'url(#pumpSkinGrad)' : 'url(#skinGrad)');
     }
 
-    // Muscle pop! On lockout or heavy pump, hide skinny arms and reveal giant Popeye forearms + 6-pack abs!
-    var showMuscles = isLockedOut || spinachBoosted || totalKg >= 200;
-    if (baseArms) baseArms.setAttribute('opacity', showMuscles ? '0' : '1');
+    // Muscle pop! Gradually swell forearms during heavy loading, then explode into full Popeye pump on lockout!
+    var showFullMuscles = isLockedOut || spinachBoosted || totalKg >= 200;
+    var partialPump = !showFullMuscles && totalKg >= 80;
+    if (baseArms) baseArms.setAttribute('opacity', showFullMuscles ? '0' : partialPump ? '0.45' : '1');
     if (popeyeMuscles) {
-      var muscleScale = isLockedOut
-        ? (0.95 + extraRatio * 0.25 + (spinachBoosted ? 0.14 : 0)).toFixed(2)
-        : (0.45 + extraRatio * 0.3).toFixed(2);
-      popeyeMuscles.setAttribute('opacity', showMuscles ? '1' : '0');
+      var muscleScale = showFullMuscles
+        ? (1.0 + extraRatio * 0.24 + (spinachBoosted ? 0.14 : 0)).toFixed(2)
+        : (0.48 + extraRatio * 0.36).toFixed(2);
+      popeyeMuscles.style.setProperty('--pump-scale', muscleScale);
+      popeyeMuscles.setAttribute('opacity', showFullMuscles ? '1' : partialPump ? '0.78' : '0');
       popeyeMuscles.style.transform = 'scale(' + muscleScale + ')';
     }
-    if (torsoAbs) torsoAbs.setAttribute('opacity', showMuscles ? '1' : '0');
+    if (torsoAbs) torsoAbs.setAttribute('opacity', showFullMuscles ? '1' : '0');
     if (powerAura) powerAura.setAttribute('opacity', isLockedOut || spinachBoosted ? '1' : '0');
 
     if (lifterRig) {
@@ -482,7 +566,7 @@
         : 'hud-pill hud-pill--gold';
     }
 
-    renderPlatesAndBend(totalKg, isStruggling, isLockedOut);
+    renderPlatesAndBend(totalKg, isStruggling, isLockedOut, animateNewest);
   }
 
   function triggerLiftSequence(withSpinach) {
@@ -491,8 +575,14 @@
     isLockedOut = false;
     spinachBoosted = !!withSpinach;
     isStruggling = true;
-    updateCartoonState();
+    updateCartoonState(false);
     playStrain();
+
+    if (withSpinach && popeyeSvg && !prefersReducedMotion) {
+      popeyeSvg.classList.remove('spinach-flying');
+      void popeyeSvg.offsetWidth;
+      popeyeSvg.classList.add('spinach-flying');
+    }
 
     var strainMs = prefersReducedMotion ? 80 : totalKg >= 100 || withSpinach ? 850 : 420;
     window.setTimeout(function () {
@@ -500,11 +590,16 @@
       isLockedOut = true;
       totalTonnage += totalKg;
       if (tonnageValEl) tonnageValEl.textContent = totalTonnage.toLocaleString();
-      updateCartoonState();
+      updateCartoonState(false);
+      if (popeyeSvg && !prefersReducedMotion) {
+        popeyeSvg.classList.remove('dust-active');
+        void popeyeSvg.offsetWidth;
+        popeyeSvg.classList.add('dust-active');
+      }
       playPopeyeFanfare();
       burstAtEl(
         popeyeSvg,
-        withSpinach ? 54 : 36,
+        withSpinach ? 58 : 38,
         withSpinach ? ['#4ade80', '#2ea44f', '#f29e4c', '#ffffff'] : null
       );
       showToast(
@@ -526,7 +621,7 @@
       platePairs.push(kg);
       isLockedOut = false;
       spinachBoosted = false;
-      updateCartoonState();
+      updateCartoonState(true);
       playClink(kg);
       burstAtEl(btn, 14);
     });
