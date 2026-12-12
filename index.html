@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDANT IRON — Maximalist Strength &amp; Recovery House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- FULLSCREEN KINETIC SPARK & CONFETTI FX CANVAS -->
+  <canvas id="max-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="brand">
+        <span class="brand__mark" aria-hidden="true">V</span>
+        <span class="brand__text">
+          <span class="brand__name">VERDANT IRON</span>
+          <span class="brand__sub">The House of Strength</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#home" data-section="home" class="nav__link is-active">Home</a>
+        <a href="#iron-lab" data-section="iron-lab" class="nav__link">Pump Lab</a>
+        <a href="#programs" data-section="programs" class="nav__link">Programs</a>
+        <a href="#classes" data-section="classes" class="nav__link">Classes</a>
+        <a href="#space" data-section="space" class="nav__link">Our Space</a>
+        <a href="#visit" data-section="visit" class="nav__link">Visit Us</a>
+      </nav>
+
+      <div class="header__actions">
+        <span id="header-tonnage" class="tonnage-pill" title="Total session weight lifted in Pump Lab">
+          🏋️ <span id="tonnage-val">0</span> KG LIFTED
+        </span>
+        <button id="sound-toggle-btn" type="button" class="icon-circle" aria-pressed="true" title="Toggle cartoon sound effects" aria-label="Toggle sound effects">
+          <span id="sound-icon" style="font-size:16px;">🔊</span>
+        </button>
+        <button type="button" data-open-reserve class="btn btn--gold">Book a trial ↗</button>
+        <button id="menu-toggle" type="button" class="icon-circle menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#iron-lab">Popeye Pump Lab</a>
+      <a href="#programs">Training Programs</a>
+      <a href="#classes">Classes &amp; Disciplines</a>
+      <a href="#space">Our Space</a>
+      <a href="#visit">Visit Us</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero halftone-dark">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__sticker-row">
+            <span class="sticker-badge">⚡ Popeye Pump Lab Inside</span>
+            <span class="eyebrow eyebrow--dark">Hybrid Strength &amp; Recovery</span>
+          </div>
+          <h1 class="heading-display">
+            Lift heavy.<br>
+            Pop the pump.<br>
+            <em>Train together.</em>
+          </h1>
+          <p class="hero__lead">
+            Calibrated Eleiko racks, 40-meter sled turf, cedar sauna &amp; 4°C cold plunges—plus our interactive barbell pump simulator below. Stack the plates and watch the gains explode.
+          </p>
+          <div class="hero__ctas">
+            <a href="#iron-lab" class="btn btn--gold">Load the Barbell ⚡</a>
+            <button type="button" data-open-reserve class="btn btn--ghost">Book $25 Trial ↗</button>
+          </div>
+          <div class="hero__meta">
+            <span class="hero__meta-item">📍 412 Mercer St · Downtown Club</span>
+            <span class="hero__meta-item">⏱ Daily · 5 AM – 11 PM</span>
+            <span class="hero__meta-item">🧊 4°C Plunge Included</span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__orbit">
+            <img src="images/hero_hybrid_athlete.jpg" alt="Athlete driving a weighted prowler sled across the turf track" class="hero__feast">
+
+            <div class="hero__float-card">
+              <img src="images/zone_contrast_lab.jpg" alt="Cedar sauna and 4°C cold plunge suite">
+              <span>Built for longevity.</span>
+            </div>
+
+            <div class="hero__seal" aria-hidden="true">
+              ✳<br>Load Iron<br>Grow Strong
+            </div>
+
+            <span class="hero__starburst" aria-hidden="true">✦</span>
+          </div>
+          <p class="hero__caption">Scroll down to stack plates on the bar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING QUICK-BOOKING BAR -->
+    <div class="container booking-wrap">
+      <form id="quick-booking-form" class="booking-bar">
+        <div class="booking-bar__intro">
+          <span class="eyebrow">Start your week</span>
+          <h2>Book a session.</h2>
+          <p>We’ll reserve your rack &amp; lane.</p>
+        </div>
+
+        <div class="field">
+          <label for="qb-date">Date</label>
+          <input id="qb-date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="qb-time">Time</label>
+          <select id="qb-time">
+            <option>6:30 AM</option>
+            <option>8:00 AM</option>
+            <option>12:30 PM</option>
+            <option selected>6:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:30 PM</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="qb-track">Track</label>
+          <select id="qb-track">
+            <option selected>Iron Bay (Strength)</option>
+            <option>Threshold 45 (Hybrid)</option>
+            <option>Hyrox Race Sim</option>
+            <option>Contrast Lab (4°C)</option>
+            <option>Open Gym Pass</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--green">Book trial pass →</button>
+      </form>
+    </div>
+
+    <!-- MAXIMALIST KINETIC TICKER RIBBON -->
+    <div class="ticker-ribbon" style="margin-top: 42px;" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>⚡ STACK PLATES · POP FOREARMS</span>
+          <span>★</span>
+          <span>12 CALIBRATED ELEIKO RACKS</span>
+          <span>★</span>
+          <span>40M SLED TURF</span>
+          <span>★</span>
+          <span>🥬 SPINACH POWER-UP MODE</span>
+          <span>★</span>
+          <span>90°C SAUNA &amp; 4°C COLD PLUNGE</span>
+          <span>★</span>
+        </div>
+        <div class="ticker-group">
+          <span>⚡ STACK PLATES · POP FOREARMS</span>
+          <span>★</span>
+          <span>12 CALIBRATED ELEIKO RACKS</span>
+          <span>★</span>
+          <span>40M SLED TURF</span>
+          <span>★</span>
+          <span>🥬 SPINACH POWER-UP MODE</span>
+          <span>★</span>
+          <span>90°C SAUNA &amp; 4°C COLD PLUNGE</span>
+          <span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTERPIECE: POPEYE-INSPIRED BARBELL PUMP LAB -->
+    <section id="iron-lab" class="pump-lab halftone-bg">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom: 30px;">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="sticker-badge">🥬 Popeye Mode</span>
+              <span class="eyebrow">Interactive Barbell Pump Simulator</span>
+            </div>
+            <h2 class="heading-section">Stack the bar. <em>Earn the pump.</em></h2>
+          </div>
+          <p>Add kilo plates to both ends of the barbell. Watch our cartoon lifter sweat, tremble, struggle against the bent steel—then lock out overhead as huge Popeye forearms &amp; biceps pop into view!</p>
+        </div>
+
+        <div class="pump-lab__shell">
+          <!-- Left Cartoon Stage -->
+          <div id="pump-stage" class="pump-stage">
+            <div class="pump-stage__hud">
+              <span id="stage-status-pill" class="hud-pill hud-pill--gold">READY TO LIFT</span>
+              <span id="stage-plates-pill" class="hud-pill">0 PLATES PER SIDE</span>
+            </div>
+
+            <div class="pump-stage__viewport">
+              <div id="comic-callout" class="comic-callout">ADD WEIGHT!</div>
+
+              <svg id="popeye-svg" class="popeye-svg" viewBox="0 0 480 340" role="img" aria-label="Animated Popeye-inspired cartoon lifter growing muscles as barbell weight increases">
+                <defs>
+                  <linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="50%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#475569"/>
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffd5b8"/>
+                    <stop offset="100%" stop-color="#f4a87d"/>
+                  </linearGradient>
+                  <linearGradient id="pumpSkinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffbfa3"/>
+                    <stop offset="100%" stop-color="#e87b56"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Floor Platform & Dynamic Shadow -->
+                <ellipse id="floor-shadow" cx="240" cy="312" rx="125" ry="14" fill="rgba(0,0,0,0.45)"/>
+                <rect x="44" y="310" width="392" height="10" rx="5" fill="#233354" stroke="#f29e4c" stroke-width="2"/>
+
+                <!-- Power Aura Burst (visible on lockout / spinach) -->
+                <g id="power-aura" opacity="0">
+                  <polygon points="240,26 258,88 318,52 292,114 358,118 308,160 364,204 294,212 316,274 256,238 240,298 224,238 164,274 186,212 116,204 172,160 122,118 188,114 162,52 222,88" fill="rgba(242,158,76,0.22)" stroke="#f29e4c" stroke-width="2"/>
+                </g>
+
+                <!-- CARTOON LIFTER RIG -->
+                <g id="lifter-rig">
+                  <!-- Legs & Sailor/Gym Shoes -->
+                  <g id="lifter-legs">
+                    <path d="M214,242 L204,296 L186,304 L218,308 L228,246 Z" fill="#1e293b" stroke="#0e1525" stroke-width="3"/>
+                    <path d="M266,242 L276,296 L294,304 L262,308 L252,246 Z" fill="#1e293b" stroke="#0e1525" stroke-width="3"/>
+                    <!-- Sneakers -->
+                    <ellipse cx="198" cy="305" rx="20" ry="9" fill="#f29e4c" stroke="#0e1525" stroke-width="3"/>
+                    <ellipse cx="282" cy="305" rx="20" ry="9" fill="#f29e4c" stroke="#0e1525" stroke-width="3"/>
+                  </g>
+
+                  <!-- Torso (expands with pump) -->
+                  <g id="lifter-torso">
+                    <!-- Base singlet -->
+                    <path id="torso-shape" d="M206,158 Q240,148 274,158 L266,244 Q240,252 214,244 Z" fill="#e04f33" stroke="#0e1525" stroke-width="3.5"/>
+                    <!-- Sailor/Gym Collar Stripe -->
+                    <path d="M216,158 L240,180 L264,158" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Pumped Chest + 6-Pack Abs (fades & pops in!) -->
+                    <g id="torso-abs" opacity="0">
+                      <path d="M192,154 Q240,136 288,154 L274,238 Q240,248 206,238 Z" fill="#e04f33" stroke="#0e1525" stroke-width="3.5"/>
+                      <path d="M212,162 Q240,174 268,162" fill="none" stroke="#0e1525" stroke-width="3"/>
+                      <rect x="224" y="182" width="13" height="12" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                      <rect x="243" y="182" width="13" height="12" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                      <rect x="224" y="198" width="13" height="12" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                      <rect x="243" y="198" width="13" height="12" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                      <rect x="225" y="214" width="12" height="11" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                      <rect x="243" y="214" width="12" height="11" rx="4" fill="#ffb46b" stroke="#0e1525" stroke-width="2"/>
+                    </g>
+                  </g>
+
+                  <!-- Base Noodle Arms (visible at light weight) -->
+                  <g id="base-arms">
+                    <path id="left-noodle-arm" d="M206,164 Q168,152 158,124" fill="none" stroke="url(#skinGrad)" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M206,164 Q168,152 158,124" fill="none" stroke="#0e1525" stroke-width="14" stroke-linecap="round" opacity="0.2"/>
+                    <path id="right-noodle-arm" d="M274,164 Q312,152 322,124" fill="none" stroke="url(#skinGrad)" stroke-width="14" stroke-linecap="round"/>
+                    <!-- Hands gripping bar -->
+                    <circle id="left-hand-base" cx="158" cy="124" r="10" fill="url(#skinGrad)" stroke="#0e1525" stroke-width="3"/>
+                    <circle id="right-hand-base" cx="322" cy="124" r="10" fill="url(#skinGrad)" stroke="#0e1525" stroke-width="3"/>
+                  </g>
+
+                  <!-- POPEYE MEGA MUSCLE ARMS (Giant Forearms + Anchor Tattoo + Peaked Biceps!) -->
+                  <g id="popeye-muscles" opacity="0" style="transform: scale(0.45);">
+                    <!-- Left Bicep + Giant Popeye Forearm -->
+                    <ellipse cx="182" cy="154" rx="26" ry="20" transform="rotate(-18 182 154)" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                    <path d="M168,150 Q138,118 150,74 Q164,58 176,78 Q186,118 174,152 Z" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                    <!-- Popeye Anchor Tattoo on Left Forearm -->
+                    <path d="M161,102 L161,116 M156,106 L166,106 M155,113 Q161,120 167,113" fill="none" stroke="#18243c" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Left Mega Fist -->
+                    <circle cx="158" cy="72" r="14" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+
+                    <!-- Right Bicep + Giant Popeye Forearm -->
+                    <ellipse cx="298" cy="154" rx="26" ry="20" transform="rotate(18 298 154)" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                    <path d="M312,150 Q342,118 330,74 Q316,58 304,78 Q294,118 306,152 Z" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                    <!-- Lightning Tattoo on Right Forearm -->
+                    <polygon points="319,98 313,110 319,110 315,120 325,107 319,107" fill="#f29e4c" stroke="#0e1525" stroke-width="1"/>
+                    <!-- Right Mega Fist -->
+                    <circle cx="322" cy="72" r="14" fill="url(#pumpSkinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                  </g>
+
+                  <!-- Cartoon Head + Sailor Cap -->
+                  <g id="lifter-head">
+                    <!-- Face Circle (turns flushed during struggle!) -->
+                    <circle id="head-skin" cx="240" cy="126" r="32" fill="url(#skinGrad)" stroke="#0e1525" stroke-width="3.5"/>
+                    <!-- Cheeks -->
+                    <circle id="cheek-l" cx="222" cy="133" r="6" fill="#ff7b6b" opacity="0.45"/>
+                    <circle id="cheek-r" cx="258" cy="133" r="6" fill="#ff7b6b" opacity="0.45"/>
+                    <!-- Popeye Jaw / Chin -->
+                    <path d="M222,146 Q240,162 258,146" fill="url(#skinGrad)" stroke="#0e1525" stroke-width="3"/>
+
+                    <!-- Cute Sailor Gym Cap -->
+                    <path d="M210,104 Q240,80 270,104 Z" fill="#ffffff" stroke="#0e1525" stroke-width="3.5"/>
+                    <rect x="206" y="100" width="68" height="10" rx="5" fill="#18243c" stroke="#0e1525" stroke-width="3"/>
+                    <circle cx="240" cy="91" r="4" fill="#f29e4c" stroke="#0e1525" stroke-width="2"/>
+
+                    <!-- Eyes (Relaxed vs Squinted Struggle vs Triumphant) -->
+                    <g id="eyes-normal">
+                      <circle cx="229" cy="123" r="4.5" fill="#0e1525"/>
+                      <circle cx="230.5" cy="121.5" r="1.5" fill="#ffffff"/>
+                      <circle cx="251" cy="123" r="4.5" fill="#0e1525"/>
+                      <circle cx="252.5" cy="121.5" r="1.5" fill="#ffffff"/>
+                    </g>
+                    <g id="eyes-struggle" opacity="0">
+                      <path d="M222,120 L234,124 L222,128" fill="none" stroke="#0e1525" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M258,120 L246,124 L258,128" fill="none" stroke="#0e1525" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- Eyebrows -->
+                    <path id="brow-l" d="M221,114 Q229,111 236,115" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
+                    <path id="brow-r" d="M244,115 Q251,111 259,114" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Mouth (Smile vs Gritted Teeth vs Big Cheer) -->
+                    <path id="mouth-smile" d="M229,139 Q240,147 251,139" fill="none" stroke="#0e1525" stroke-width="3" stroke-linecap="round"/>
+                    <g id="mouth-grit" opacity="0">
+                      <rect x="226" y="135" width="28" height="10" rx="4" fill="#ffffff" stroke="#0e1525" stroke-width="2.5"/>
+                      <line x1="233" y1="135" x2="233" y2="145" stroke="#0e1525" stroke-width="1.5"/>
+                      <line x1="240" y1="135" x2="240" y2="145" stroke="#0e1525" stroke-width="1.5"/>
+                      <line x1="247" y1="135" x2="247" y2="145" stroke="#0e1525" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- Sweat Drops & Ear Steam Puffs -->
+                    <path class="sweat-drop" d="M201,116 Q196,125 201,130 Q206,125 201,116 Z" fill="#38bdf8" stroke="#0e1525" stroke-width="1.5"/>
+                    <path class="sweat-drop" d="M279,112 Q274,121 279,126 Q284,121 279,112 Z" fill="#38bdf8" stroke="#0e1525" stroke-width="1.5" style="animation-delay: 0.35s;"/>
+                    <g class="steam-puff">
+                      <circle cx="282" cy="116" r="8" fill="#ffffff" stroke="#0e1525" stroke-width="2"/>
+                      <circle cx="293" cy="108" r="6" fill="#f29e4c" stroke="#0e1525" stroke-width="2"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- DYNAMIC BENDING BARBELL & PLATE STACKS -->
+                <g id="barbell-group" style="transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);">
+                  <!-- Bar shaft (path bends dynamically with weight!) -->
+                  <path id="barbell-shaft" d="M52,124 Q240,124 428,124" fill="none" stroke="url(#steelGrad)" stroke-width="9" stroke-linecap="round"/>
+                  <path id="barbell-shaft-outline" d="M52,124 Q240,124 428,124" fill="none" stroke="#0e1525" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+                  <!-- Sleeves & Collars -->
+                  <rect id="collar-l" x="108" y="114" width="10" height="20" rx="2" fill="#f29e4c" stroke="#0e1525" stroke-width="2"/>
+                  <rect id="collar-r" x="362" y="114" width="10" height="20" rx="2" fill="#f29e4c" stroke="#0e1525" stroke-width="2"/>
+                  <!-- Dynamic Plates populated by JS -->
+                  <g id="plates-left"></g>
+                  <g id="plates-right"></g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Live Effort & Muscle Growth Meters -->
+            <div class="pump-meters">
+              <div>
+                <div class="meter-box__top">
+                  <span>Strain &amp; Effort</span>
+                  <span id="effort-pct">12%</span>
+                </div>
+                <div class="meter-track">
+                  <div id="effort-fill" class="meter-fill" style="width: 12%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="meter-box__top">
+                  <span>Popeye Muscle Pump</span>
+                  <span id="pump-pct">0%</span>
+                </div>
+                <div class="meter-track">
+                  <div id="pump-fill" class="meter-fill meter-fill--pump" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Plate Loader Controls -->
+          <div class="pump-controls">
+            <div>
+              <span class="eyebrow">Step 1 · Stack plates on both sides</span>
+              <div class="pump-readout" style="margin-top: 10px;">
+                <div>
+                  <div id="bar-weight-kg" class="pump-readout__kg">20 KG</div>
+                  <div id="bar-weight-lb" style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:4px;">44 LB · EMPTY OLYMPIC BAR</div>
+                </div>
+                <span id="pump-rank-badge" class="pump-readout__rank">NOODLE ARMS</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow" style="margin-bottom: 10px;">Tap a plate to add (+pair)</span>
+              <div class="plate-rack-grid">
+                <button type="button" data-add-plate="5" class="plate-btn plate-btn--5">
+                  <span class="plate-btn__kg">+5</span>
+                  <span class="plate-btn__lbl">KG ×2</span>
+                </button>
+                <button type="button" data-add-plate="10" class="plate-btn plate-btn--10">
+                  <span class="plate-btn__kg">+10</span>
+                  <span class="plate-btn__lbl">KG ×2</span>
+                </button>
+                <button type="button" data-add-plate="15" class="plate-btn plate-btn--15">
+                  <span class="plate-btn__kg">+15</span>
+                  <span class="plate-btn__lbl">KG ×2</span>
+                </button>
+                <button type="button" data-add-plate="20" class="plate-btn plate-btn--20">
+                  <span class="plate-btn__kg">+20</span>
+                  <span class="plate-btn__lbl">KG ×2</span>
+                </button>
+                <button type="button" data-add-plate="25" class="plate-btn plate-btn--25">
+                  <span class="plate-btn__kg">+25</span>
+                  <span class="plate-btn__lbl">KG ×2</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow" style="margin-bottom: 10px;">Step 2 · Trigger the struggle &amp; muscle pop!</span>
+              <div class="pump-action-row">
+                <button id="lift-it-btn" type="button" class="btn btn--gold" style="width:100%;">Lift &amp; Pump! ⚡</button>
+                <button id="spinach-btn" type="button" class="btn btn--spinach" style="width:100%;">Spinach Boost! 🥬</button>
+              </div>
+              <button id="flex-btn" type="button" class="btn btn--green" style="width:100%; margin-top:10px;">Flex Forearms! 💪</button>
+            </div>
+
+            <div class="pump-utility-row">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="undo-plate-btn" type="button" class="chip-link">− Remove Plate</button>
+                <button id="reset-bar-btn" type="button" class="chip-link">Reset Bar</button>
+              </div>
+              <button type="button" data-open-reserve class="text-action">Book real rack ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING PROGRAMS BENTO -->
+    <section id="programs" class="section section--cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Every session built with intent</span>
+            <h2 class="heading-section">Let’s make it <em>count.</em></h2>
+          </div>
+          <p>Whether chasing a new barbell PR, preparing for a hybrid race, or resetting your nervous system, every zone is coached with precision.</p>
+        </div>
+
+        <div class="bento-events reveal">
+          <article class="bento-card bento-card--tall">
+            <img src="images/zone_iron_bay.jpg" alt="Calibrated Eleiko barbell platforms inside Iron Bay">
+            <div class="bento-card__content">
+              <span class="bento-card__num">01 / Pure Force</span>
+              <h3>Raw Barbell &amp; Strength</h3>
+              <p>Competition kilo plates, optical bar-speed sensors, and coached squat &amp; deadlift blocks.</p>
+              <button type="button" data-open-event="Raw Barbell Strength Block" class="bento-pill">Book Iron Bay ↗</button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <img src="images/zone_hyrox_arena.jpg" alt="Hyrox race simulation lanes and wall-ball targets">
+            <div class="bento-card__content">
+              <span class="bento-card__num">02 / Engine Room</span>
+              <h3>Hybrid &amp; Hyrox Heats</h3>
+              <p>Sled drives, SkiErgs, and live split clocks built for race pace.</p>
+              <button type="button" data-open-event="Hybrid & Hyrox Race Prep" class="bento-pill">Join a heat ↗</button>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <img src="images/zone_contrast_lab.jpg" alt="Cedar sauna and 4°C cold plunge contrast suite">
+            <div class="bento-card__content">
+              <span class="bento-card__num">03 / Thermal Reset</span>
+              <h3>Sauna &amp; 4°C Contrast</h3>
+              <p>90°C cedar heat, breathwork, and cold plunge immersion.</p>
+              <button type="button" data-open-event="Contrast Recovery Access" class="bento-pill">Explore recovery ↗</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="occasion-strip reveal">
+          <span class="occasion-strip__label">Also offering</span>
+          <button type="button" data-open-event="1-on-1 Strength Coaching" class="chip-link">1-on-1 Coaching ↗</button>
+          <button type="button" data-open-event="Hybrid & Hyrox Race Prep" class="chip-link">Hyrox Prep ↗</button>
+          <button type="button" data-open-event="Kettlebell & Mobility Assessment" class="chip-link">Mobility &amp; Kettlebells ↗</button>
+          <button type="button" data-open-event="Corporate Team Wellness" class="chip-link">Corporate Wellness ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CLASS & DISCIPLINE GRID -->
+    <section id="classes" class="section section--white halftone-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Disciplines worth showing up for</span>
+            <h2 class="heading-section">What’s on <em>the floor?</em></h2>
+          </div>
+          <p>Small-group coached heats, strength progressions, and recovery sessions scheduled from 6 AM to 9 PM daily.</p>
+        </div>
+
+        <div class="menu-controls reveal">
+          <div class="filter-pills" role="group" aria-label="Filter gym class categories">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-pill is-active">All sessions</button>
+            <button type="button" data-filter="strength" aria-pressed="false" class="filter-pill">Strength</button>
+            <button type="button" data-filter="hybrid" aria-pressed="false" class="filter-pill">Hybrid</button>
+            <button type="button" data-filter="conditioning" aria-pressed="false" class="filter-pill">Conditioning</button>
+            <button type="button" data-filter="mobility" aria-pressed="false" class="filter-pill">Mobility</button>
+            <button type="button" data-filter="recovery" aria-pressed="false" class="filter-pill">Recovery</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="menu-search" type="search" placeholder="Find a class…" aria-label="Search gym classes">
+          </div>
+        </div>
+
+        <div class="menu-grid reveal">
+          <article class="dish-card" data-category="strength">
+            <div class="dish-card__media">
+              <img src="images/zone_iron_bay.jpg" alt="Raw Barbell Club in Iron Bay">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Strength · 60 Min</span>
+              <h3 class="dish-card__title">Raw Barbell Club</h3>
+              <p class="dish-card__desc">Velocity-tracked squat, bench, and deadlift waves with dedicated spotters and calibrated kilo plates.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="hybrid">
+            <div class="dish-card__media">
+              <img src="images/hero_hybrid_athlete.jpg" alt="Threshold 45 sled and SkiErg heat">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Hybrid · 45 Min</span>
+              <h3 class="dish-card__title">Threshold 45</h3>
+              <p class="dish-card__desc">Heavy turf sled drives, SkiErg intervals, and kettlebell complexes paced against live split clocks.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="hybrid">
+            <div class="dish-card__media">
+              <img src="images/zone_hyrox_arena.jpg" alt="Hyrox Race Simulation station workout">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Hybrid · 60 Min</span>
+              <h3 class="dish-card__title">Hyrox Race Sim</h3>
+              <p class="dish-card__desc">Eight race-standard stations combining sled pushes, wall balls, rowers, and compromise runs.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="conditioning">
+            <div class="dish-card__media">
+              <img src="images/zone_metabolic_track.jpg" alt="Metabolic Track anaerobic intervals">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Conditioning · 40 Min</span>
+              <h3 class="dish-card__title">Zone 5 Ignition</h3>
+              <p class="dish-card__desc">30/30 air bike and SkiErg sprints built to elevate VO2 max and lactate clearance.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="strength">
+            <div class="dish-card__media">
+              <img src="images/zone_iron_bay.jpg" alt="Olympic Lifting technique and power block">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Strength · 60 Min</span>
+              <h3 class="dish-card__title">Olympic Velocity</h3>
+              <p class="dish-card__desc">Power cleans, snatch complexes, and explosive pulls refined with bar-path feedback.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="mobility">
+            <div class="dish-card__media">
+              <img src="images/zone_hyrox_arena.jpg" alt="Kettlebell flow and morning mobility studio">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Mobility · 50 Min</span>
+              <h3 class="dish-card__title">Kettlebell &amp; Flow</h3>
+              <p class="dish-card__desc">Turkish get-ups, rotational core work, and deep thoracic &amp; hip joint restoration.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="conditioning">
+            <div class="dish-card__media">
+              <img src="images/zone_metabolic_track.jpg" alt="Zone 2 aerobic engine builder">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Conditioning · 50 Min</span>
+              <h3 class="dish-card__title">Aerobic Engine 50</h3>
+              <p class="dish-card__desc">Sustained ergometer blocks held strictly in HR Zone 2–3 for endurance capacity.</p>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="recovery">
+            <div class="dish-card__media">
+              <img src="images/zone_contrast_lab.jpg" alt="Cedar sauna and 4°C cold plunge recovery session">
+            </div>
+            <div class="dish-card__body">
+              <span class="dish-card__tag">Recovery · 35 Min</span>
+              <h3 class="dish-card__title">Contrast Lab 4°C</h3>
+              <p class="dish-card__desc">Guided nasal breathwork paired with Finnish cedar sauna rounds and 4°C cold plunge immersion.</p>
+            </div>
+          </article>
+
+          <div id="menu-empty" class="menu-empty" hidden>
+            <p style="margin: 0 0 12px;">No classes matched your filter. Try clearing the search or viewing all sessions.</p>
+            <button id="menu-reset-btn" type="button" class="btn btn--green">Show all sessions</button>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <span>All heats capped at 14 athletes for dedicated rack space and personal coaching feedback.</span>
+          <button type="button" data-open-reserve class="text-action">Reserve a drop-in pass ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING ZONES SPOTLIGHT BAND -->
+    <section class="category-band">
+      <div class="container category-band__grid">
+        <div class="reveal">
+          <span class="eyebrow">Built for every training style</span>
+          <h2 class="heading-section heading-section--lime">
+            Four zones.<br>
+            <em>One training house.</em>
+          </h2>
+          <p class="category-band__lead">
+            Whether it’s heavy morning squats, evening conditioning sprints, kettlebell mobility, or post-session thermal contrast, tap a zone to jump to its classes.
+          </p>
+          <a href="#classes" class="btn btn--green">Explore all classes →</a>
+        </div>
+
+        <div class="category-stage reveal">
+          <div class="category-stage__ring">
+            <img src="images/zone_metabolic_track.jpg" alt="Verdant Iron 40-meter metabolic turf track">
+          </div>
+
+          <button type="button" data-jump-category="strength" class="cat-tile cat-tile--tl">
+            <span class="cat-tile__icon" aria-hidden="true">♨</span>
+            <span class="cat-tile__title">Iron Bay</span>
+            <span class="cat-tile__sub">12 Eleiko racks</span>
+          </button>
+
+          <button type="button" data-jump-category="hybrid" class="cat-tile cat-tile--tr">
+            <span class="cat-tile__icon" aria-hidden="true">✳</span>
+            <span class="cat-tile__title">Turf Track</span>
+            <span class="cat-tile__sub">40m sled lanes</span>
+          </button>
+
+          <button type="button" data-jump-category="mobility" class="cat-tile cat-tile--bl">
+            <span class="cat-tile__icon" aria-hidden="true">☀</span>
+            <span class="cat-tile__title">Flow Studio</span>
+            <span class="cat-tile__sub">Kettlebells &amp; mats</span>
+          </button>
+
+          <button type="button" data-jump-category="recovery" class="cat-tile cat-tile--br">
+            <span class="cat-tile__icon" aria-hidden="true">✦</span>
+            <span class="cat-tile__title">Contrast Lab</span>
+            <span class="cat-tile__sub">4°C plunge &amp; sauna</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUB SPACE GALLERY BENTO -->
+    <section id="space" class="section section--cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Welcome to the floor</span>
+            <h2 class="heading-section">More than <em>a gym.</em></h2>
+          </div>
+          <p>Architectural concrete, warm oak lockers, calibrated steel, and botanical stillness designed to make training the best hour of your day.</p>
+        </div>
+
+        <div class="bento-gallery reveal">
+          <button type="button" class="gallery-card gallery-card--tall" data-title="01 / Calibrated Iron Bay" data-caption="12 Eleiko competition platforms, calibrated kilo plates, and velocity trackers under linear architectural light.">
+            <img src="images/zone_iron_bay.jpg" alt="Calibrated barbell platforms inside Iron Bay">
+            <span class="gallery-card__label">01 / Calibrated Iron Bay ↗</span>
+          </button>
+
+          <button type="button" class="gallery-card" data-title="02 / 40m Conditioning Turf" data-caption="Dual-lane sprint turf flanked by Concept2 SkiErgs, air bikes, and competition Hyrox stations.">
+            <img src="images/zone_metabolic_track.jpg" alt="40-meter turf and SkiErg track">
+            <span class="gallery-card__label">02 / 40m Conditioning Turf ↗</span>
+          </button>
+
+          <button type="button" class="gallery-card" data-title="03 / Cedar Sauna &amp; 4°C Plunge" data-caption="Private thermal contrast recovery suite with 90°C cedar sauna and filtered 4°C plunge tubs.">
+            <img src="images/zone_contrast_lab.jpg" alt="Cedar sauna and cold plunge suite">
+            <span class="gallery-card__label">03 / Cedar Sauna &amp; 4°C Plunge ↗</span>
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span>Drop-in passes include full locker room amenities, towel service, and Contrast Lab access.</span>
+          <button type="button" data-open-event="Private Facility Tour" class="text-action">Book a club tour ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT US & MEMBERSHIP CTA BAND -->
+    <section id="visit" class="visit-band halftone-dark">
+      <div class="container visit-band__grid">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--dark">Your strongest season starts here</span>
+          <h2 class="heading-section heading-section--dark">
+            Train strong.<br>
+            <em>Live well.</em>
+          </h2>
+          <p class="hero__lead" style="max-width: 440px;">
+            No annual lock-ins. Start with a $25 drop-in pass, book a coached heat, or step in for a tour of the Iron Bay and Contrast Lab.
+          </p>
+          <div class="hero__ctas">
+            <button type="button" data-open-reserve class="btn btn--gold">Book a trial pass →</button>
+            <button type="button" data-open-event="1-on-1 Strength Coaching" class="btn btn--ghost">Meet a coach ↗</button>
+          </div>
+        </div>
+
+        <div class="visit-card reveal">
+          <div class="visit-row">
+            <div class="visit-row__label">Find us</div>
+            <div class="visit-row__value">412 Mercer St, Unit 04 · Downtown Performance District (Complimentary Valet)</div>
+            <a href="#home" class="visit-row__link">Get directions ↗</a>
+          </div>
+          <div class="visit-row">
+            <div class="visit-row__label">Club hours</div>
+            <div class="visit-row__value">Every day · 5:00 AM – 11:00 PM</div>
+          </div>
+          <div class="visit-row">
+            <div class="visit-row__label">Membership desk</div>
+            <div class="visit-row__value">+91 81268 62005 · desk@verdantiron.club</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section section--cream">
+      <div class="container faq-grid">
+        <div class="reveal">
+          <span class="eyebrow">Good to know</span>
+          <h2 class="heading-section">Before your <em>first lift.</em></h2>
+          <p style="color: var(--muted); margin-top: 14px;">First time trying hybrid training or thermal contrast? Our coaches scale every session to your current level.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Can I try a single session before joining a monthly plan?</summary>
+            <p>Yes—our $25 Drop-In Trial Pass gives you full access to one coached class or open-gym block plus the cedar sauna &amp; cold plunge suite.</p>
+          </details>
+          <details>
+            <summary>Do I need experience with Olympic lifts or Hyrox?</summary>
+            <p>Not at all. Every Iron Bay and Threshold heat is capped at 14 athletes so coaches can dial in your technique, weight loads, and pacing.</p>
+          </details>
+          <details>
+            <summary>What is included in the Contrast Lab recovery suite?</summary>
+            <p>Fresh towels, 90°C Finnish cedar sauna cabins, filtered 4°C cold plunges, electrolyte hydration, and guided breathwork timers.</p>
+          </details>
+          <details>
+            <summary>Are there annual contracts or cancellation penalties?</summary>
+            <p>Zero annual contracts. Monthly memberships ($165 Hybrid / $220 All-Access) pause or cancel anytime with one click at the desk.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM DARK TICKER RIBBON -->
+    <div class="ticker-ribbon ticker-ribbon--dark" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>NO CONTRACTS</span>
+          <span>⚡</span>
+          <span>OPEN 05:00 – 23:00</span>
+          <span>⚡</span>
+          <span>ELEIKO CALIBRATED PLATES</span>
+          <span>⚡</span>
+          <span>POPEYE PUMP CERTIFIED</span>
+          <span>⚡</span>
+          <span>4°C COLD PLUNGE</span>
+          <span>⚡</span>
+        </div>
+        <div class="ticker-group">
+          <span>NO CONTRACTS</span>
+          <span>⚡</span>
+          <span>OPEN 05:00 – 23:00</span>
+          <span>⚡</span>
+          <span>ELEIKO CALIBRATED PLATES</span>
+          <span>⚡</span>
+          <span>POPEYE PUMP CERTIFIED</span>
+          <span>⚡</span>
+          <span>4°C COLD PLUNGE</span>
+          <span>⚡</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <a href="#home" class="brand">
+            <span class="brand__mark" aria-hidden="true">V</span>
+            <span class="brand__text">
+              <span class="brand__name">VERDANT IRON</span>
+              <span class="brand__sub">The House of Strength</span>
+            </span>
+          </a>
+          <p class="footer__tagline">Built for strength, endurance, and deep recovery.</p>
+        </div>
+
+        <nav class="footer__links" aria-label="Footer navigation">
+          <a href="#iron-lab">Pump Lab</a>
+          <a href="#classes">Classes</a>
+          <a href="#programs">Programs</a>
+          <a href="#space">Our space</a>
+          <a href="#visit">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Verdant Iron Club. All rights reserved. · Strength &amp; Contrast House</span>
+        <div class="footer__actions">
+          <button id="open-requests-btn" type="button" class="btn btn--gold" style="padding: 9px 16px; font-size: 12px;">
+            My bookings<span id="requests-count"></span>
+          </button>
+          <a id="back-to-top" href="#home" style="font-weight: 700; color: rgba(255,255,255,0.85);">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOK TRIAL / SESSION DIALOG -->
+  <dialog id="reserve-dialog" class="modal" aria-labelledby="reserve-title">
+    <div class="modal__head">
+      <h3 id="reserve-title">Book your session</h3>
+      <button type="button" class="modal__close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <form id="reserve-form" class="modal-form">
+        <div class="field">
+          <label for="res-name">Athlete name</label>
+          <input id="res-name" type="text" required placeholder="Arjun Sharma">
+        </div>
+        <div class="field">
+          <label for="res-phone">Phone / Email</label>
+          <input id="res-phone" type="text" required placeholder="+91 98765 43210">
+        </div>
+        <div class="field">
+          <label for="res-date">Date</label>
+          <input id="res-date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="res-time">Time</label>
+          <select id="res-time">
+            <option>6:30 AM</option>
+            <option>8:00 AM</option>
+            <option>12:30 PM</option>
+            <option selected>6:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:30 PM</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="res-track">Session or Pass</label>
+          <select id="res-track">
+            <option selected>Iron Bay (Strength)</option>
+            <option>Threshold 45 (Hybrid)</option>
+            <option>Hyrox Race Sim</option>
+            <option>Contrast Lab (4°C)</option>
+            <option>Open Gym Pass</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="res-note">Training note (optional)</label>
+          <input id="res-note" type="text" placeholder="Barbell rack preference, first-time tour, 1RM testing…">
+        </div>
+        <div class="full" style="margin-top: 6px;">
+          <button type="submit" class="btn btn--green" style="width: 100%;">Confirm trial booking →</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- COACHING / PROGRAM ENQUIRY DIALOG -->
+  <dialog id="event-dialog" class="modal" aria-labelledby="event-title">
+    <div class="modal__head">
+      <h3 id="event-title">Plan your training</h3>
+      <button type="button" class="modal__close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <form id="event-form" class="modal-form">
+        <div class="field full">
+          <label for="ev-program">Program / Goal</label>
+          <select id="ev-program">
+            <option>1-on-1 Strength Coaching</option>
+            <option>Raw Barbell Strength Block</option>
+            <option>Hybrid &amp; Hyrox Race Prep</option>
+            <option>Contrast Recovery Access</option>
+            <option>Kettlebell &amp; Mobility Assessment</option>
+            <option>Corporate Team Wellness</option>
+            <option>Private Facility Tour</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ev-sessions">Sessions / week</label>
+          <input id="ev-sessions" type="number" min="1" max="7" value="4" required>
+        </div>
+        <div class="field">
+          <label for="ev-date">Start date</label>
+          <input id="ev-date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="ev-name">Athlete name</label>
+          <input id="ev-name" type="text" required placeholder="Kavya Nair">
+        </div>
+        <div class="field">
+          <label for="ev-phone">Phone / Email</label>
+          <input id="ev-phone" type="text" required placeholder="+91 98765 43210">
+        </div>
+        <div class="field full">
+          <label for="ev-note">Focus areas or injuries</label>
+          <textarea id="ev-note" rows="2" placeholder="Squat PR block, Hyrox sub-70 min goal, shoulder mobility…"></textarea>
+        </div>
+        <div class="full" style="margin-top: 6px;">
+          <button type="submit" class="btn btn--gold" style="width: 100%;">Save coaching request →</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- CLASS PREVIEW DIALOG -->
+  <dialog id="dish-dialog" class="modal" aria-labelledby="dish-modal-title">
+    <div class="modal__head">
+      <h3 id="dish-modal-title">Class Overview</h3>
+      <button type="button" class="modal__close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <img id="dish-modal-img" src="" alt="" style="width:100%;height:240px;object-fit:cover;border-radius:14px;margin-bottom:14px;">
+      <span id="dish-modal-tag" class="dish-card__tag"></span>
+      <p id="dish-modal-desc" style="color:var(--muted);margin:8px 0 18px;"></p>
+      <button id="dish-modal-ask" type="button" class="btn btn--green" style="width:100%;">Reserve this class →</button>
+    </div>
+  </dialog>
+
+  <!-- GALLERY LIGHTBOX DIALOG -->
+  <dialog id="gallery-dialog" class="modal modal--dark" aria-labelledby="gallery-modal-title">
+    <div class="modal__head">
+      <h3 id="gallery-modal-title">Our Space</h3>
+      <button type="button" class="modal__close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <img id="gallery-modal-img" src="" alt="" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin-bottom:14px;">
+      <p id="gallery-modal-caption" style="margin:0 0 6px;color:rgba(255,255,255,0.88);"></p>
+      <span style="font-size:12px;color:rgba(255,255,255,0.6);">Open daily 5:00 AM – 11:00 PM · Complimentary towel &amp; locker access.</span>
+    </div>
+  </dialog>
+
+  <!-- MY BOOKINGS DIALOG -->
+  <dialog id="requests-dialog" class="modal" aria-labelledby="requests-title">
+    <div class="modal__head">
+      <h3 id="requests-title">My saved bookings</h3>
+      <button type="button" class="modal__close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <div id="requests-list"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
