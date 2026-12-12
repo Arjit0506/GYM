@@ -611,21 +611,128 @@
     }, strainMs);
   }
 
+  function addPlatePair(kg, fxX, fxY) {
+    if (platePairs.length >= MAX_PAIRS) {
+      showToast('Bar sleeves full! Hit Lift & Pump! ⚡');
+      return false;
+    }
+    platePairs.push(kg);
+    isLockedOut = false;
+    spinachBoosted = false;
+    updateCartoonState(true);
+    playClink(kg);
+    if (typeof fxX === 'number' && typeof fxY === 'number') {
+      burstConfetti(fxX, fxY, 18);
+    }
+    return true;
+  }
+
+  // Click + Pointer Drag-and-Drop onto #pump-stage
+  var dragGhost = $('drag-plate-ghost');
+  var dragGhostKg = $('drag-plate-kg');
+  var dropHintText = $('barbell-drop-hint-text');
+  var dragState = null;
+  var suppressNextPlateClick = false;
+
+  function isPointOverStage(x, y) {
+    if (!pumpStage) return false;
+    var r = pumpStage.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  function cleanupPlateDrag() {
+    if (dragState && dragState.btn) {
+      dragState.btn.classList.remove('is-dragging');
+    }
+    if (dragGhost) dragGhost.classList.add('is-hidden');
+    if (pumpStage) {
+      pumpStage.classList.remove('is-drop-ready', 'is-drop-hover');
+    }
+    dragState = null;
+  }
+
   document.querySelectorAll('[data-add-plate]').forEach(function (btn) {
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      var kg = parseInt(btn.getAttribute('data-add-plate'), 10) || 10;
+      dragState = {
+        btn: btn,
+        kg: kg,
+        startX: e.clientX,
+        startY: e.clientY,
+        active: false
+      };
+    });
+
     btn.addEventListener('click', function () {
-      if (platePairs.length >= MAX_PAIRS) {
-        showToast('Bar sleeves full! Hit Lift & Pump! ⚡');
+      if (suppressNextPlateClick) {
+        suppressNextPlateClick = false;
         return;
       }
       var kg = parseInt(btn.getAttribute('data-add-plate'), 10) || 10;
-      platePairs.push(kg);
-      isLockedOut = false;
-      spinachBoosted = false;
-      updateCartoonState(true);
-      playClink(kg);
-      burstAtEl(btn, 14);
+      if (addPlatePair(kg)) {
+        burstAtEl(btn, 14);
+      }
     });
   });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!dragState) return;
+    var dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+    if (!dragState.active && dist >= 8) {
+      dragState.active = true;
+      dragState.btn.classList.add('is-dragging');
+      if (dragGhost) {
+        var meta = plateMeta[dragState.kg] || plateMeta[10];
+        dragGhost.style.background = meta.fill;
+        if (dragGhostKg) dragGhostKg.textContent = dragState.kg;
+        dragGhost.classList.remove('is-hidden');
+      }
+      if (pumpStage) pumpStage.classList.add('is-drop-ready');
+      if (dropHintText) {
+        dropHintText.textContent = 'DROP +' + dragState.kg + ' KG ON BARBELL';
+      }
+    }
+    if (!dragState.active) return;
+
+    if (dragGhost) {
+      var tilt = Math.max(-18, Math.min(18, (e.movementX || 0) * 0.9));
+      dragGhost.style.transform =
+        'translate3d(' + e.clientX + 'px, ' + e.clientY + 'px, 0) translate(-50%, -50%) rotate(' + tilt.toFixed(1) + 'deg)';
+    }
+
+    if (pumpStage) {
+      var over = isPointOverStage(e.clientX, e.clientY);
+      pumpStage.classList.toggle('is-drop-hover', over);
+      if (dropHintText) {
+        dropHintText.textContent = over
+          ? 'RELEASE TO LOAD +' + dragState.kg + ' KG PAIR!'
+          : 'DROP +' + dragState.kg + ' KG ON BARBELL';
+      }
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!dragState) return;
+    var wasActive = dragState.active;
+    var kg = dragState.kg;
+    cleanupPlateDrag();
+
+    if (wasActive) {
+      suppressNextPlateClick = true;
+      window.setTimeout(function () {
+        suppressNextPlateClick = false;
+      }, 80);
+
+      if (isPointOverStage(e.clientX, e.clientY)) {
+        if (addPlatePair(kg, e.clientX, e.clientY)) {
+          showToast('Dropped +' + kg + ' KG pair onto barbell!');
+        }
+      }
+    }
+  });
+
+  window.addEventListener('pointercancel', cleanupPlateDrag);
 
   var liftItBtn = $('lift-it-btn');
   if (liftItBtn) {

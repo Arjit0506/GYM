@@ -18,6 +18,11 @@
   <!-- FULLSCREEN KINETIC SPARK & CONFETTI FX CANVAS -->
   <canvas id="max-fx-canvas" aria-hidden="true"></canvas>
 
+  <!-- FLOATING DRAG-AND-DROP PLATE GHOST -->
+  <div id="drag-plate-ghost" class="is-hidden" aria-hidden="true">
+    <span id="drag-plate-ghost__hole"><span id="drag-plate-kg">25</span></span>
+  </div>
+
   <!-- STICKY HEADER -->
   <header class="header">
     <div class="container header__inner">
@@ -203,6 +208,9 @@
         <div class="pump-lab__shell">
           <!-- Left Cartoon Stage -->
           <div id="pump-stage" class="pump-stage">
+            <div class="barbell-drop-hint" aria-hidden="true">
+              <span id="barbell-drop-hint-text" class="barbell-drop-hint__pill">DROP PLATE ON BAR TO LOAD</span>
+            </div>
             <div class="pump-stage__hud">
               <span id="stage-status-pill" class="hud-pill hud-pill--gold">READY TO LIFT</span>
               <span id="stage-plates-pill" class="hud-pill">0 PLATES PER SIDE</span>
@@ -421,25 +429,25 @@
             </div>
 
             <div>
-              <span class="eyebrow" style="margin-bottom: 10px;">Tap a plate to add (+pair)</span>
+              <span class="eyebrow" style="margin-bottom: 10px;">Tap or drag a plate onto the barbell (+pair)</span>
               <div class="plate-rack-grid">
-                <button type="button" data-add-plate="5" data-cursor="LOAD" class="plate-btn plate-btn--5">
+                <button type="button" data-add-plate="5" data-cursor="DRAG / TAP" class="plate-btn plate-btn--5">
                   <span class="plate-btn__kg">+5</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="10" data-cursor="LOAD" class="plate-btn plate-btn--10">
+                <button type="button" data-add-plate="10" data-cursor="DRAG / TAP" class="plate-btn plate-btn--10">
                   <span class="plate-btn__kg">+10</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="15" data-cursor="LOAD" class="plate-btn plate-btn--15">
+                <button type="button" data-add-plate="15" data-cursor="DRAG / TAP" class="plate-btn plate-btn--15">
                   <span class="plate-btn__kg">+15</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="20" data-cursor="LOAD" class="plate-btn plate-btn--20">
+                <button type="button" data-add-plate="20" data-cursor="DRAG / TAP" class="plate-btn plate-btn--20">
                   <span class="plate-btn__kg">+20</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>
-                <button type="button" data-add-plate="25" data-cursor="LOAD" class="plate-btn plate-btn--25">
+                <button type="button" data-add-plate="25" data-cursor="DRAG / TAP" class="plate-btn plate-btn--25">
                   <span class="plate-btn__kg">+25</span>
                   <span class="plate-btn__lbl">KG ×2</span>
                 </button>

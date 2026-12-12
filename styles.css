@@ -1276,9 +1276,105 @@ textarea {
   background: var(--cream);
   color: var(--ink);
   font-weight: 900;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.plate-btn.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+/* Barbell Drop Zone & Floating Physical Plate Ghost */
+.pump-stage.is-drop-ready {
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+.pump-stage.is-drop-hover {
+  box-shadow: inset 0 0 0 4px var(--spinach-bright), inset 0 0 48px rgba(74, 222, 128, 0.25);
+}
+
+.barbell-drop-hint {
+  position: absolute;
+  inset: 14px;
+  border: 2.5px dashed rgba(242, 158, 76, 0.75);
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  z-index: 6;
+}
+
+.pump-stage.is-drop-ready .barbell-drop-hint {
+  opacity: 1;
+  background: rgba(242, 158, 76, 0.06);
+}
+
+.pump-stage.is-drop-hover .barbell-drop-hint {
+  opacity: 1;
+  border-color: var(--spinach-bright);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.barbell-drop-hint__pill {
+  background: var(--gold);
+  color: var(--deep);
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pump-stage.is-drop-hover .barbell-drop-hint__pill {
+  background: var(--spinach-bright);
+}
+
+#drag-plate-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 0 18px 34px rgba(14, 21, 37, 0.45), inset 0 0 0 6px rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 98;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+  transform: translate3d(-200px, -200px, 0) translate(-50%, -50%) rotate(-8deg);
+  transition: transform 0.08s ease-out;
+}
+
+#drag-plate-ghost.is-hidden {
+  display: none;
+}
+
+#drag-plate-ghost__hole {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--deep);
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 900;
 }
 
 .plate-btn:hover {
